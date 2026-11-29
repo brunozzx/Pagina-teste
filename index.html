@@ -50,6 +50,14 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
+        <!-- BOTÃO VERSÃO ANDROID -->
+        <a href="https://drive.google.com/drive/folders/1ZkU3FCWLr0lPi2GKuMPDkxiWID9wgtjq?usp=sharing"
+           target="_blank" rel="noopener noreferrer"
+           class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1 transition shadow-sm">
+          <span>📱</span>
+          <span>App Android</span>
+        </a>
+
         <!-- SININHO DE NOTIFICAÇÕES PRÓPRIAS DO SITE -->
         <div id="wrapperNotificacoes" class="relative">
           <button id="btnSinoNotif" onclick="alternarPainelNotificacoes()"
@@ -59,7 +67,7 @@
             <span id="badgeNotifNaoLidas" class="hidden bg-red-600 text-white text-[10px] font-black px-1.5 py-0.5 rounded-full animate-bounce">0</span>
           </button>
 
-          <!-- DROPDOWN RESPONSIVO (CENTRALIZADO NO CELULAR / ANCORADO NO DESKTOP) -->
+          <!-- DROPDOWN RESPONSIVO -->
           <div id="dropdownNotificacoes"
             class="hidden fixed inset-x-3 top-24 sm:inset-auto sm:absolute sm:right-0 sm:top-full sm:mt-2 sm:w-96 bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-300 z-50 overflow-hidden">
             <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between gap-2">
@@ -297,7 +305,7 @@
 
         <div class="border-t border-slate-200 pt-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="text-xs font-extrabold uppercase text-slate-500">3. Identificação do Cliente</h4>
+            <h4 class="text-xs font-extrabold uppercase text-slate-500">3. Identificação e Entrega</h4>
             <span id="avisoContaCarrinho" class="text-xs font-bold text-blue-700"></span>
           </div>
 
@@ -319,15 +327,47 @@
             </div>
           </div>
 
+          <!-- ENDEREÇO DE ENTREGA (EXIBIDO APENAS QUANDO "ENTREGAR" ESTÁ SELECIONADO) -->
+          <div id="boxEnderecoEntrega" class="hidden bg-blue-50/70 border-2 border-blue-200 rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black uppercase text-blue-900">📍 Endereço para Entrega</span>
+              <span class="text-[11px] font-semibold text-blue-700">Obrigatório para entrega</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <input id="cliEndRua" type="text" placeholder="Rua / Avenida e Número *" class="sm:col-span-2 w-full bg-white border-2 border-slate-300 focus:border-blue-600 rounded-xl px-3.5 py-2 text-sm font-semibold outline-none" />
+              <input id="cliEndBairro" type="text" placeholder="Bairro *" class="w-full bg-white border-2 border-slate-300 focus:border-blue-600 rounded-xl px-3.5 py-2 text-sm font-semibold outline-none" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="cliEndCidade" type="text" value="Turmalina-MG" placeholder="Cidade / UF *" class="w-full bg-white border-2 border-slate-300 focus:border-blue-600 rounded-xl px-3.5 py-2 text-sm font-semibold outline-none" />
+              <input id="cliEndRef" type="text" placeholder="Ponto de referência (Opcional)" class="w-full bg-white border-2 border-slate-300 focus:border-blue-600 rounded-xl px-3.5 py-2 text-sm font-semibold outline-none" />
+            </div>
+          </div>
+
           <button id="btnFinalizarPedidoCli" onclick="finalizarPedidoMarketplace()"
             class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-base py-4 px-5 rounded-2xl shadow-lg transition">
             ENVIAR PEDIDO PARA ORÇAMENTO NA METÁLICA
           </button>
         </div>
       </div>
+
+      <!-- BANNER DOWNLOAD VERSÃO ANDROID -->
+      <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-sm border border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-2xl p-2.5 rounded-xl">📱</div>
+          <div>
+            <h3 class="text-sm sm:text-base font-black">Prefere usar pelo aplicativo no celular?</h3>
+            <p class="text-xs text-slate-300">Baixe a versão oficial da Metálica para Android direto pelo Google Drive.</p>
+          </div>
+        </div>
+        <a href="https://drive.google.com/drive/folders/1ZkU3FCWLr0lPi2GKuMPDkxiWID9wgtjq?usp=sharing"
+           target="_blank" rel="noopener noreferrer"
+           class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl transition shrink-0">
+          ⬇️ Baixar Versão Android
+        </a>
+      </div>
     </section>
 
-    <!-- SUB-TELA B: MEUS PEDIDOS (HISTÓRICO DO CLIENTE LOGADO + BUSCA RÁPIDA) -->
+    <!-- SUB-TELA B: MEUS PEDIDOS (HISTÓRICO DO CLIENTE + SOLICITAÇÃO DE ALTERAÇÃO) -->
     <section id="secMeusPedidos" class="hidden space-y-4">
 
       <div id="bannerClienteDeslogado" class="bg-blue-950 text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3 shadow">
@@ -395,6 +435,40 @@
     </div>
 
     <div id="listaPedidosResponsavel" class="space-y-4"></div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL SOLICITAR ALTERAÇÃO (CLIENTE)                       -->
+  <!-- ========================================================= -->
+  <div id="modalAlteracaoCliente" class="hidden fixed inset-0 bg-slate-950/75 z-50 flex items-center justify-center p-4">
+    <form onsubmit="enviarSolicitacaoAlteracao(event)" class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase text-red-600">Ajuste Técnico no Pedido</span>
+          <h3 class="text-lg font-black text-slate-900">Solicitar Alteração (<span id="osModalAlteracao"></span>)</h3>
+        </div>
+        <button type="button" onclick="fecharModalAlteracao()" class="text-slate-400 hover:text-slate-700 font-black text-lg">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Descreva exatamente o que deseja modificar (ex.: comprimento, espessura, quantidade ou furos). Se o pedido já estiver em fabricação, a equipe pausará a produção imediatamente para avaliar.
+      </p>
+
+      <div>
+        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">O que precisa ser alterado? *</label>
+        <textarea id="txtMotivoAlteracao" rows="3" required placeholder="Ex: Alterar o comprimento da chapa de 2000mm para 2200mm..."
+          class="w-full border-2 border-slate-300 focus:border-red-600 rounded-xl p-3 text-sm font-medium outline-none"></textarea>
+      </div>
+
+      <div class="flex gap-2">
+        <button type="button" onclick="fecharModalAlteracao()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs py-3 rounded-xl">
+          Cancelar
+        </button>
+        <button type="submit" id="btnEnviarAlteracaoCli" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-black text-xs py-3 rounded-xl shadow">
+          🚨 ENVIAR SOLICITAÇÃO
+        </button>
+      </div>
+    </form>
   </div>
 
   <!-- ========================================================= -->
@@ -526,6 +600,7 @@
     }
     let modoModalCliente = "entrar";
     let enviarCarrinhoAposLogin = false;
+    let pedidoIdEmAlteracao = null;
 
     let itemAtual = {
       servico: "",
@@ -706,13 +781,14 @@
     function detectarMudancasParaNotificar(pedidosAtuais) {
       const novoMapa = {};
       pedidosAtuais.forEach(p => {
-        novoMapa[p.id] = { status: p.status, valor: p.valor };
+        novoMapa[p.id] = { status: p.status, valor: p.valor, motivoAlteracao: p.motivoAlteracao || "" };
       });
 
       if (statusAnteriorMap !== null) {
         pedidosAtuais.forEach(p => {
           const ant = statusAnteriorMap[p.id];
 
+          // NOTIFICAÇÕES PARA A EQUIPE (ADMIN)
           if (adminLogado) {
             if (!ant && p.status === "ORCAMENTO") {
               registrarNotificacaoSite(
@@ -720,16 +796,23 @@
                 `${p.cliente} (@${p.clienteId || "cliente"}) enviou um pedido para orçamento.`,
                 p.numeroOS
               );
-            } else if (ant && ant.status !== "LIBERADO" && p.status === "LIBERADO") {
+            } else if (ant && ant.status !== "LIBERADO" && p.status === "LIBERADO" && ant.status !== "ALTERACAO") {
               registrarNotificacaoSite(
                 `✅ Orçamento Aprovado (${p.numeroOS})`,
                 `${p.cliente} aprovou R$ ${p.valor}. Liberado para produção!`,
+                p.numeroOS
+              );
+            } else if (ant && (ant.status !== "ALTERACAO" || ant.motivoAlteracao !== (p.motivoAlteracao || "")) && p.status === "ALTERACAO") {
+              registrarNotificacaoSite(
+                `🚨 Cliente Pediu Alteração (${p.numeroOS})`,
+                `${p.cliente}: "${p.motivoAlteracao || "Solicitou ajuste no pedido"}"`,
                 p.numeroOS
               );
             }
             return;
           }
 
+          // NOTIFICAÇÕES PARA O CLIENTE LOGADO
           const pertenceAoCliente = clienteLogado && p.clienteId === clienteLogado.usuario;
           if (!pertenceAoCliente || !ant) return;
 
@@ -743,13 +826,9 @@
             } else if (p.status === "LIBERADO") {
               registrarNotificacaoSite(
                 `🟢 Em Fabricação (${p.numeroOS})`,
-                `Seu pedido entrou na linha de produção da Metálica.`,
-                p.numeroOS
-              );
-            } else if (p.status === "ALTERACAO") {
-              registrarNotificacaoSite(
-                `🚨 Ajuste no Pedido (${p.numeroOS})`,
-                `A produção foi pausada para ajuste técnico.`,
+                ant.status === "ALTERACAO"
+                  ? `Alteração concluída pela equipe! Seu pedido retomou a fabricação.`
+                  : `Seu pedido entrou na linha de produção da Metálica.`,
                 p.numeroOS
               );
             } else if (p.status === "PRONTO") {
@@ -793,6 +872,12 @@
         document.getElementById("cliNome").value = clienteLogado.nome;
         if (clienteLogado.telefone) {
           document.getElementById("cliTelefone").value = formatarFonePadrao(clienteLogado.telefone);
+        }
+        if (clienteLogado.endereco) {
+          document.getElementById("cliEndRua").value = clienteLogado.endereco.rua || "";
+          document.getElementById("cliEndBairro").value = clienteLogado.endereco.bairro || "";
+          document.getElementById("cliEndCidade").value = clienteLogado.endereco.cidade || "Turmalina-MG";
+          document.getElementById("cliEndRef").value = clienteLogado.endereco.ref || "";
         }
         document.getElementById("avisoContaCarrinho").textContent = `✓ Conectado como @${clienteLogado.usuario}`;
       } else {
@@ -1063,6 +1148,14 @@
       logisticaCli = valor;
       document.querySelectorAll(".cli-log").forEach(b => b.classList.remove("opt-active"));
       btn.classList.add("opt-active");
+
+      const boxEnd = document.getElementById("boxEnderecoEntrega");
+      if (valor === "Entrega Metálica") {
+        boxEnd.classList.remove("hidden");
+        setTimeout(() => document.getElementById("cliEndRua").focus(), 60);
+      } else {
+        boxEnd.classList.add("hidden");
+      }
     }
 
     function adicionarAoCarrinho() {
@@ -1142,6 +1235,25 @@
     async function finalizarPedidoMarketplace() {
       if (carrinho.length === 0) return avisar("⚠️ Adicione pelo menos uma peça ao carrinho antes de enviar.");
 
+      let enderecoEntrega = "";
+      let enderecoObj = null;
+
+      if (logisticaCli === "Entrega Metálica") {
+        const rua = document.getElementById("cliEndRua").value.trim();
+        const bairro = document.getElementById("cliEndBairro").value.trim();
+        const cidade = document.getElementById("cliEndCidade").value.trim();
+        const ref = document.getElementById("cliEndRef").value.trim();
+
+        if (!rua || !bairro || !cidade) {
+          document.getElementById("boxEnderecoEntrega").classList.remove("hidden");
+          document.getElementById("cliEndRua").focus();
+          return avisar("⚠️ Preencha Rua/Número, Bairro e Cidade para entrega.");
+        }
+
+        enderecoObj = { rua, bairro, cidade, ref };
+        enderecoEntrega = `${rua} — Bairro ${bairro}, ${cidade}${ref ? ` (Ref.: ${ref})` : ""}`;
+      }
+
       const nomeDigitado = document.getElementById("cliNome").value.trim();
       const foneDigitado = formatarFonePadrao(document.getElementById("cliTelefone").value);
 
@@ -1171,11 +1283,18 @@
           telefone,
           prazo,
           logistica: logisticaCli,
+          enderecoEntrega,
           itens: carrinho,
           valor: "A orçar",
           status: "ORCAMENTO",
           criadoEmMs: Date.now()
         });
+
+        // Salva o último endereço no perfil local do cliente para facilitar próximos pedidos
+        if (enderecoObj) {
+          clienteLogado.endereco = enderecoObj;
+          localStorage.setItem("metalica_cliente", JSON.stringify(clienteLogado));
+        }
 
         carrinho = [];
         atualizarCarrinhoUI();
@@ -1190,8 +1309,47 @@
     }
 
     // =========================================================
-    // 6. MEUS PEDIDOS (HISTÓRICO DO CLIENTE + TEMPO REAL)
+    // 6. MEUS PEDIDOS + SOLICITAÇÃO DE ALTERAÇÃO PELO CLIENTE
     // =========================================================
+    function abrirModalAlteracao(id, numeroOS) {
+      pedidoIdEmAlteracao = id;
+      document.getElementById("osModalAlteracao").textContent = numeroOS;
+      document.getElementById("txtMotivoAlteracao").value = "";
+      document.getElementById("modalAlteracaoCliente").classList.remove("hidden");
+      setTimeout(() => document.getElementById("txtMotivoAlteracao").focus(), 50);
+    }
+
+    function fecharModalAlteracao() {
+      pedidoIdEmAlteracao = null;
+      document.getElementById("modalAlteracaoCliente").classList.add("hidden");
+    }
+
+    async function enviarSolicitacaoAlteracao(e) {
+      e.preventDefault();
+      if (!pedidoIdEmAlteracao) return;
+      const motivo = document.getElementById("txtMotivoAlteracao").value.trim();
+      if (!motivo) return;
+
+      const btn = document.getElementById("btnEnviarAlteracaoCli");
+      btn.disabled = true;
+      btn.textContent = "ENVIANDO...";
+
+      try {
+        await db.collection(COLECAO_PEDIDOS).doc(pedidoIdEmAlteracao).update({
+          status: "ALTERACAO",
+          motivoAlteracao: motivo,
+          alteracaoSolicitadaEm: new Date().toLocaleString("pt-BR")
+        });
+        fecharModalAlteracao();
+        avisar("🚨 Solicitação enviada! A fábrica foi notificada para pausar e ajustar.");
+      } catch (err) {
+        alert("Erro ao solicitar alteração: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🚨 ENVIAR SOLICITAÇÃO";
+      }
+    }
+
     function renderizarPedidosDoCliente() {
       const box = document.getElementById("resultadoBuscaCliente");
       const badgeQtd = document.getElementById("badgeQtdMeusPedidos");
@@ -1235,12 +1393,14 @@
           statusTexto = "🟢 Aprovado e em fabricação na Metálica";
           corBadge = "bg-emerald-100 text-emerald-900";
         } else if (p.status === "ALTERACAO") {
-          statusTexto = "🚨 Produção pausada para ajuste de medida";
+          statusTexto = "🚨 Alteração solicitada • Em análise pela equipe";
           corBadge = "bg-red-100 text-red-900";
         } else if (p.status === "PRONTO") {
           statusTexto = "🏁 Pedido finalizado! Pronto para retirada/entrega";
           corBadge = "bg-blue-100 text-blue-900";
         }
+
+        const podeSolicitarAlteracao = ["ORCAMENTO", "AGUARDANDO", "LIBERADO"].includes(p.status);
 
         const itensHtml = (p.itens || []).map((it, idx) => `
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs">
@@ -1251,15 +1411,22 @@
         `).join("");
 
         return `
-          <div class="bg-white rounded-2xl border-2 ${p.status === 'AGUARDANDO' ? 'border-amber-400' : (p.status === 'PRONTO' ? 'border-blue-500' : 'border-slate-200')} p-5 shadow-sm space-y-3">
+          <div class="bg-white rounded-2xl border-2 ${p.status === 'AGUARDANDO' ? 'border-amber-400' : (p.status === 'ALTERACAO' ? 'border-red-500' : (p.status === 'PRONTO' ? 'border-blue-500' : 'border-slate-200'))} p-5 shadow-sm space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
               <div>
                 <span class="text-xs font-black text-blue-800 bg-blue-50 px-2.5 py-1 rounded">${esc(p.numeroOS)}</span>
-                <span class="text-xs text-slate-500 ml-1">Prazo: ${formatarData(p.prazo)}</span>
+                <span class="text-xs text-slate-500 ml-1">Prazo: ${formatarData(p.prazo)} • ${esc(p.logistica)}</span>
                 <h3 class="text-base font-black text-slate-900 mt-1">${esc(p.cliente)}</h3>
+                ${p.logistica === "Entrega Metálica" && p.enderecoEntrega ? `
+                  <div class="text-xs font-semibold text-blue-800 mt-0.5">📍 ${esc(p.enderecoEntrega)}</div>` : ""}
               </div>
               <span class="px-3 py-1 rounded-full text-xs font-black ${corBadge}">${statusTexto}</span>
             </div>
+
+            ${p.status === "ALTERACAO" && p.motivoAlteracao ? `
+              <div class="bg-red-50 border border-red-200 rounded-xl p-3 text-xs text-red-900">
+                <strong>🚨 Sua solicitação de alteração:</strong> ${esc(p.motivoAlteracao)}
+              </div>` : ""}
 
             <div class="space-y-2">${itensHtml}</div>
 
@@ -1268,11 +1435,19 @@
               <strong class="text-lg font-black text-amber-400">${p.valor === "A orçar" ? "Aguardando orçamento" : "R$ " + esc(p.valor)}</strong>
             </div>
 
-            ${p.status === "AGUARDANDO" ? `
-              <button onclick="aprovarOrcamentoPublico('${p.id}')"
-                class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm py-3.5 rounded-xl shadow">
-                ✅ APROVAR VALOR E AUTORIZAR FABRICAÇÃO
-              </button>` : ""}
+            <div class="flex flex-wrap gap-2">
+              ${p.status === "AGUARDANDO" ? `
+                <button onclick="aprovarOrcamentoPublico('${p.id}')"
+                  class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs sm:text-sm py-3.5 px-4 rounded-xl shadow">
+                  ✅ APROVAR VALOR E AUTORIZAR FABRICAÇÃO
+                </button>` : ""}
+
+              ${podeSolicitarAlteracao ? `
+                <button onclick="abrirModalAlteracao('${p.id}', '${esc(p.numeroOS)}')"
+                  class="${p.status === 'AGUARDANDO' ? '' : 'w-full'} bg-amber-50 hover:bg-amber-100 border-2 border-amber-400 text-amber-950 font-extrabold text-xs py-3 px-4 rounded-xl">
+                  ✏️ Solicitar Alteração
+                </button>` : ""}
+            </div>
           </div>
         `;
       }).join("");
@@ -1335,9 +1510,31 @@
                 <span class="text-xs font-black text-blue-800 bg-blue-50 px-2 py-0.5 rounded">${esc(p.numeroOS)}</span>
                 <span class="text-xs font-bold text-slate-500 ml-1">Prazo: ${formatarData(p.prazo)} • ${esc(p.logistica)}</span>
                 <h3 class="text-lg font-black text-slate-900 mt-0.5">${esc(p.cliente)} <span class="text-xs font-semibold text-slate-500">(${userTexto}${foneTexto})</span></h3>
+                ${p.logistica === "Entrega Metálica" ? `
+                  <div class="mt-1 inline-block bg-blue-50 border border-blue-200 text-blue-950 text-xs font-bold px-2.5 py-1 rounded-lg">
+                    📍 Endereço: ${esc(p.enderecoEntrega || "Não informado")}
+                  </div>` : ""}
               </div>
               <div>${selo}</div>
             </div>
+
+            ${p.status === "ALTERACAO" ? `
+              <div class="bg-red-50 border-2 border-red-400 rounded-xl p-3.5 space-y-2">
+                <div class="text-xs font-black text-red-900 uppercase">🚨 Alteração solicitada pelo cliente ${p.alteracaoSolicitadaEm ? `(${esc(p.alteracaoSolicitadaEm)})` : ""}:</div>
+                <p class="text-sm font-bold text-red-950 bg-white border border-red-200 rounded-lg p-2.5">"${esc(p.motivoAlteracao || "Cliente solicitou ajuste no pedido")}"</p>
+                <div class="flex flex-col sm:flex-row gap-2 pt-1">
+                  <input id="preco-alt-${p.id}" type="text" value="${p.valor !== 'A orçar' ? esc(p.valor) : ''}" placeholder="Atualizar valor se necessário (Ex: 980,00)"
+                    class="flex-1 bg-white border-2 border-red-300 rounded-lg px-3 py-2 text-xs font-black text-slate-900 outline-none" />
+                  <button onclick="resolverAlteracaoEquipe('${p.id}', true)"
+                    class="bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-xs py-2.5 px-3 rounded-lg">
+                    💰 Reenviar Novo Orçamento
+                  </button>
+                  <button onclick="resolverAlteracaoEquipe('${p.id}', false)"
+                    class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 px-3 rounded-lg">
+                    ✅ Ajuste Feito / Retomar Produção
+                  </button>
+                </div>
+              </div>` : ""}
 
             ${p.status === "ORCAMENTO" ? `
               <div class="bg-purple-50 border-2 border-purple-300 rounded-xl p-3 flex flex-col sm:flex-row gap-2">
@@ -1358,9 +1555,8 @@
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
               ${p.status === "AGUARDANDO" ? `<button onclick="mudarStatusResp('${p.id}', 'LIBERADO')" class="col-span-2 bg-emerald-600 text-white font-extrabold text-xs py-3 px-3 rounded-xl">✅ Aprovar Manualmente</button>` : ""}
               ${p.status === "LIBERADO" ? `
-                <button onclick="mudarStatusResp('${p.id}', 'ALTERACAO')" class="bg-red-600 text-white font-extrabold text-xs py-3 px-2 rounded-xl">🚨 Pediu Alteração</button>
+                <button onclick="pausarParaAlteracaoManual('${p.id}')" class="bg-red-600 text-white font-extrabold text-xs py-3 px-2 rounded-xl">🚨 Pausar p/ Alteração</button>
                 <button onclick="mudarStatusResp('${p.id}', 'PRONTO')" class="bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs py-3 px-2 rounded-xl">🏁 Concluir Pedido</button>` : ""}
-              ${p.status === "ALTERACAO" ? `<button onclick="mudarStatusResp('${p.id}', 'LIBERADO')" class="col-span-2 bg-emerald-600 text-white font-extrabold text-xs py-3 px-3 rounded-xl">✅ Retomar Produção</button>` : ""}
               <button onclick="imprimirOSResp('${p.id}')" class="bg-slate-100 text-slate-800 font-extrabold text-xs py-3 px-2 rounded-xl">🖨️ Imprimir OS</button>
               <button onclick="excluirOSResp('${p.id}')" class="bg-red-50 text-red-700 font-extrabold text-xs py-3 px-2 rounded-xl">🗑️ Excluir</button>
             </div>
@@ -1374,6 +1570,31 @@
       if (!val) return avisar("⚠️ Digite o valor fechado.");
       await db.collection(COLECAO_PEDIDOS).doc(id).update({ valor: val, status: "AGUARDANDO" });
       avisar("✅ Preço salvo! O cliente foi notificado automaticamente no site.");
+    }
+
+    async function resolverAlteracaoEquipe(id, exigirNovaAprovacao) {
+      const novoValor = document.getElementById("preco-alt-" + id).value.trim();
+      const updateData = {
+        status: exigirNovaAprovacao ? "AGUARDANDO" : "LIBERADO",
+        motivoAlteracao: ""
+      };
+      if (novoValor) updateData.valor = novoValor;
+
+      await db.collection(COLECAO_PEDIDOS).doc(id).update(updateData);
+      avisar(exigirNovaAprovacao
+        ? "💰 Novo orçamento enviado para aprovação do cliente!"
+        : "✅ Alteração aplicada e produção retomada!");
+    }
+
+    async function pausarParaAlteracaoManual(id) {
+      const motivo = prompt("Descreva o motivo da pausa/alteração:");
+      if (motivo === null) return;
+      await db.collection(COLECAO_PEDIDOS).doc(id).update({
+        status: "ALTERACAO",
+        motivoAlteracao: motivo.trim() || "Pausado pela equipe para ajuste técnico.",
+        alteracaoSolicitadaEm: new Date().toLocaleString("pt-BR")
+      });
+      avisar("🚨 Produção pausada para alteração.");
     }
 
     async function mudarStatusResp(id, s) {
@@ -1404,7 +1625,9 @@
 
       area.innerHTML = `<div style="border:2px solid #000; padding:18px; font-family:Arial,sans-serif;">
         <h2>METÁLICA TURMALINA-MG • ${esc(p.numeroOS)}</h2>
-        <p><strong>Cliente:</strong> ${esc(p.cliente)} (@${esc(p.clienteId || "-")}${fonePrint}) | <strong>Prazo:</strong> ${formatarData(p.prazo)}</p>
+        <p><strong>Cliente:</strong> ${esc(p.cliente)} (@${esc(p.clienteId || "-")}${fonePrint}) | <strong>Prazo:</strong> ${formatarData(p.prazo)} | <strong>Logística:</strong> ${esc(p.logistica)}</p>
+        ${p.logistica === "Entrega Metálica" && p.enderecoEntrega ? `<p><strong>Endereço de Entrega:</strong> ${esc(p.enderecoEntrega)}</p>` : ""}
+        ${p.motivoAlteracao ? `<p style="border:1px solid #000; padding:6px;"><strong>ALTERAÇÃO:</strong> ${esc(p.motivoAlteracao)}</p>` : ""}
         ${itensPrint}
       </div>`;
       window.print();
