@@ -834,6 +834,22 @@
     }
 
     // =========================================================
+    // FORÇA ATUALIZAÇÃO VISUAL NA TELA (MOBILE & DESKTOP)
+    // =========================================================
+    function forcarAtualizacaoTela() {
+      document.getElementById("statNovos").textContent = todosPedidos.filter(p => p.status === "ORCAMENTO").length;
+      document.getElementById("statProd").textContent = todosPedidos.filter(p => p.status === "LIBERADO").length;
+
+      requestAnimationFrame(() => {
+        if (adminLogado) {
+          renderizarPainelResponsavel();
+        } else {
+          renderizarPedidosDoCliente();
+        }
+      });
+    }
+
+    // =========================================================
     // SISTEMA PRÓPRIO DE NOTIFICAÇÕES (RESPONSIVO)
     // =========================================================
     function tocarSomNotificacao() {
@@ -899,7 +915,12 @@
         const n = new Notification(titulo, { body: mensagem });
         n.onclick = () => {
           window.focus();
-          if (!adminLogado) mudarAbaCliente("meusPedidos");
+          if (!adminLogado) {
+            if (clienteLogado) document.getElementById("inpBuscaPedido").value = "";
+            mudarAbaCliente("meusPedidos");
+          } else {
+            filtrarResp("TODOS");
+          }
         };
       }
     }
@@ -960,8 +981,14 @@
     function abrirPedidoDaNotificacao(numeroOS) {
       fecharPainelNotificacoes();
       if (!adminLogado) {
-        if (numeroOS) document.getElementById("inpBuscaPedido").value = numeroOS;
+        if (clienteLogado) {
+          document.getElementById("inpBuscaPedido").value = "";
+        } else if (numeroOS) {
+          document.getElementById("inpBuscaPedido").value = numeroOS;
+        }
         mudarAbaCliente("meusPedidos");
+      } else {
+        filtrarResp("TODOS");
       }
     }
 
@@ -983,6 +1010,9 @@
                 `${p.cliente} (@${p.clienteId || "cliente"}) enviou um pedido para orçamento.`,
                 p.numeroOS
               );
+              if (filtroRespAtual !== "TODOS" && filtroRespAtual !== "ORCAMENTO") {
+                filtrarResp("TODOS");
+              }
             } else if (ant && ant.status !== "LIBERADO" && p.status === "LIBERADO" && ant.status !== "ALTERACAO") {
               registrarNotificacaoSite(
                 `✅ Orçamento Aprovado (${p.numeroOS})`,
@@ -1030,6 +1060,7 @@
       }
 
       statusAnteriorMap = novoMapa;
+      forcarAtualizacaoTela();
     }
 
     // LINK DIRETO (?pedido=PED-1234)
@@ -1280,15 +1311,7 @@
       todosPedidos.sort((a, b) => (b.criadoEmMs || 0) - (a.criadoEmMs || 0));
 
       detectarMudancasParaNotificar(todosPedidos);
-
-      document.getElementById("statNovos").textContent = todosPedidos.filter(p => p.status === "ORCAMENTO").length;
-      document.getElementById("statProd").textContent = todosPedidos.filter(p => p.status === "LIBERADO").length;
-
-      if (adminLogado) {
-        renderizarPainelResponsavel();
-      } else {
-        renderizarPedidosDoCliente();
-      }
+      forcarAtualizacaoTela();
     }, (err) => {
       console.error(err);
       document.getElementById("dotNuvem").className = "w-2 h-2 rounded-full bg-red-500";
@@ -1296,6 +1319,19 @@
       document.getElementById("alertaFirestore").classList.remove("hidden");
       document.getElementById("msgErroFirebase").textContent =
         "⚠️ Firestore bloqueado (" + err.code + "). No Firebase Console → Firestore Database → Regras, deixe: allow read, write: if true;";
+    });
+
+    // Ressincroniza imediatamente ao voltar para a aba no celular
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        forcarAtualizacaoTela();
+        db.collection(COLECAO_PEDIDOS).get({ source: "server" }).then((snapshot) => {
+          todosPedidos = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+          todosPedidos.sort((a, b) => (b.criadoEmMs || 0) - (a.criadoEmMs || 0));
+          detectarMudancasParaNotificar(todosPedidos);
+          forcarAtualizacaoTela();
+        }).catch(() => {});
+      }
     });
 
     // =========================================================
@@ -1484,6 +1520,7 @@
 
         carrinho = [];
         atualizarCarrinhoUI();
+        document.getElementById("inpBuscaPedido").value = "";
         mudarAbaCliente("meusPedidos");
         avisar(`✅ Pedido ${numeroOS} enviado! Você será avisado aqui assim que o orçamento sair.`);
       } catch (e) {
@@ -1884,31 +1921,6 @@
     function formatarData(iso) { if (!iso || !iso.includes("-")) return iso || "-"; const [a, m, d] = iso.split("-"); return `${d}/${m}/${a}`; }
     function esc(str) { return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
     function avisar(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.remove("opacity-0"); setTimeout(() => t.classList.add("opacity-0"), 3200); }
-    // =========================================================
-    // FORÇA ATUALIZAÇÃO AO VOLTAR PARA A ABA NO CELULAR
-    // =========================================================
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible") {
-        // Re-renderiza imediatamente com os dados mais recentes em memória
-        if (adminLogado) {
-          renderizarPainelResponsavel();
-        } else {
-          renderizarPedidosDoCliente();
-        }
-
-        // Garante consulta fresca no servidor caso o socket tenha dormido
-        db.collection(COLECAO_PEDIDOS).get({ source: "server" }).then((snapshot) => {
-          todosPedidos = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-          todosPedidos.sort((a, b) => (b.criadoEmMs || 0) - (a.criadoEmMs || 0));
-          detectarMudancasParaNotificar(todosPedidos);
-          if (adminLogado) {
-            renderizarPainelResponsavel();
-          } else {
-            renderizarPedidosDoCliente();
-          }
-        }).catch(() => {});
-      }
-    });
   </script>
 </body>
 </html>
