@@ -11,15 +11,22 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
+  <script>
+    // Aplica o tema escuro antes de renderizar para evitar piscar tela branca
+    if (localStorage.getItem("metalica_tema") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
+
   <style>
-    body { font-family: 'Inter', sans-serif; }
+    body { font-family: 'Inter', sans-serif; transition: background-color 0.2s ease, color 0.2s ease; }
     .opt-btn { transition: all 0.12s ease; user-select: none; }
     .opt-btn:active { transform: scale(0.97); }
     .opt-active {
       background-color: #1e3a8a !important;
       color: #ffffff !important;
-      border-color: #1e3a8a !important;
-      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.25);
+      border-color: #2563eb !important;
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.35);
     }
     @keyframes pulse-border {
       0%, 100% { border-color: #dc2626; box-shadow: 0 0 0 3px rgba(220,38,38,0.25); }
@@ -27,10 +34,137 @@
     }
     .alerta-alteracao { animation: pulse-border 1.4s infinite; }
 
+    /* ========================================================= */
+    /* ESTILOS DO MODO ESCURO (DARK MODE)                        */
+    /* ========================================================= */
+    html.dark body {
+      background-color: #020617;
+      color: #f1f5f9;
+    }
+    html.dark .bg-white {
+      background-color: #0f172a !important;
+      color: #f1f5f9;
+    }
+    html.dark .bg-slate-50 {
+      background-color: #1e293b !important;
+      color: #e2e8f0;
+    }
+    html.dark .bg-slate-100 {
+      background-color: #1e293b !important;
+      color: #cbd5e1;
+    }
+    html.dark .border-slate-100,
+    html.dark .border-slate-200,
+    html.dark .border-slate-300 {
+      border-color: #334155 !important;
+    }
+    html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+      border-color: #334155 !important;
+    }
+    html.dark .text-slate-900,
+    html.dark .text-slate-800 {
+      color: #f8fafc !important;
+    }
+    html.dark .text-slate-700,
+    html.dark .text-slate-600 {
+      color: #cbd5e1 !important;
+    }
+    html.dark .text-slate-500,
+    html.dark .text-slate-400 {
+      color: #94a3b8 !important;
+    }
+
+    /* Tons de azul legíveis no modo escuro (inclui caixa de endereço) */
+    html.dark .text-blue-950,
+    html.dark .text-blue-900,
+    html.dark .text-blue-800,
+    html.dark .text-blue-700 {
+      color: #93c5fd !important;
+    }
+    html.dark .bg-blue-50,
+    html.dark .bg-blue-50\/40,
+    html.dark .bg-blue-50\/60,
+    html.dark .bg-blue-50\/70 {
+      background-color: rgba(30, 58, 138, 0.35) !important;
+    }
+    html.dark .border-blue-200 {
+      border-color: #2563eb !important;
+    }
+
+    /* Tons de verde legíveis no modo escuro */
+    html.dark .bg-emerald-50 {
+      background-color: rgba(6, 78, 59, 0.4) !important;
+    }
+    html.dark .text-emerald-900,
+    html.dark .text-emerald-700 {
+      color: #6ee7b7 !important;
+    }
+
+    /* Selos / Badges de fundo claro mantêm texto escuro de alto contraste */
+    html.dark .bg-emerald-100 {
+      background-color: #065f46 !important;
+      border-color: #10b981 !important;
+      color: #ecfdf5 !important;
+    }
+    html.dark .bg-amber-100 {
+      background-color: #78350f !important;
+      border-color: #f59e0b !important;
+      color: #fef3c7 !important;
+    }
+    html.dark .bg-purple-100 {
+      background-color: #581c87 !important;
+      border-color: #a855f7 !important;
+      color: #f3e8ff !important;
+    }
+    html.dark .bg-blue-100 {
+      background-color: #1e3a8a !important;
+      border-color: #3b82f6 !important;
+      color: #dbeafe !important;
+    }
+    html.dark .bg-red-100 {
+      background-color: #7f1d1d !important;
+      border-color: #ef4444 !important;
+      color: #fee2e2 !important;
+    }
+
+    html.dark .bg-purple-50 {
+      background-color: rgba(88, 28, 135, 0.35) !important;
+    }
+    html.dark .bg-red-50 {
+      background-color: rgba(127, 29, 29, 0.35) !important;
+    }
+    html.dark .text-red-950,
+    html.dark .text-red-900,
+    html.dark .text-red-700,
+    html.dark .text-red-600 {
+      color: #fca5a5 !important;
+    }
+    html.dark .bg-amber-50 {
+      background-color: rgba(120, 53, 15, 0.35) !important;
+    }
+    html.dark .text-amber-950,
+    html.dark .text-amber-900 {
+      color: #fde68a !important;
+    }
+    html.dark input,
+    html.dark textarea {
+      background-color: #1e293b !important;
+      color: #f8fafc !important;
+      border-color: #475569 !important;
+    }
+    html.dark input::placeholder,
+    html.dark textarea::placeholder {
+      color: #64748b !important;
+    }
+    html.dark .card-servico:hover {
+      border-color: #3b82f6 !important;
+      background-color: #1e293b !important;
+    }
+
     @media print {
       body * { visibility: hidden; }
-      #areaImpressao, #areaImpressao * { visibility: visible; }
-      #areaImpressao { position: fixed; left: 0; top: 0; width: 100%; background: white; padding: 20px; }
+      #areaImpressao, #areaImpressao * { visibility: visible; background: #ffffff !important; color: #000000 !important; }
+      #areaImpressao { position: fixed; left: 0; top: 0; width: 100%; background: white !important; padding: 20px; }
     }
   </style>
 </head>
@@ -50,6 +184,13 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
+        <!-- BOTÃO MODO ESCURO / CLARO -->
+        <button id="btnTemaEscuro" onclick="alternarModoEscuro()" title="Alternar Modo Escuro / Claro"
+          class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-2.5 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1 transition">
+          <span id="iconeTema">🌙</span>
+          <span id="textoTema" class="hidden md:inline">Escuro</span>
+        </button>
+
         <!-- BOTÃO VERSÃO ANDROID -->
         <a href="https://drive.google.com/drive/folders/1ZkU3FCWLr0lPi2GKuMPDkxiWID9wgtjq?usp=sharing"
            target="_blank" rel="noopener noreferrer"
@@ -260,19 +401,19 @@
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div class="bg-slate-50 border-2 border-slate-200 rounded-xl p-2.5">
               <span class="block text-[10px] font-extrabold uppercase text-slate-500">Quantidade (pçs) *</span>
-              <input id="cfgQtd" type="number" min="1" value="1" class="w-full bg-transparent text-lg font-black text-slate-900 outline-none mt-0.5" />
+              <input id="cfgQtd" type="number" min="1" value="1" class="w-full !bg-transparent text-lg font-black text-slate-900 outline-none mt-0.5" />
             </div>
             <div class="bg-slate-50 border-2 border-slate-200 rounded-xl p-2.5">
               <span class="block text-[10px] font-extrabold uppercase text-slate-500">Comprimento (mm)</span>
-              <input id="cfgComp" type="number" placeholder="Ex: 2000" class="w-full bg-transparent text-lg font-black text-slate-900 outline-none mt-0.5" />
+              <input id="cfgComp" type="number" placeholder="Ex: 2000" class="w-full !bg-transparent text-lg font-black text-slate-900 outline-none mt-0.5" />
             </div>
             <div class="bg-slate-50 border-2 border-slate-200 rounded-xl p-2.5">
               <span class="block text-[10px] font-extrabold uppercase text-slate-500">Largura / Alt (mm)</span>
-              <input id="cfgLarg" type="number" placeholder="Ex: 500" class="w-full bg-transparent text-lg font-black text-slate-900 outline-none mt-0.5" />
+              <input id="cfgLarg" type="number" placeholder="Ex: 500" class="w-full !bg-transparent text-lg font-black text-slate-900 outline-none mt-0.5" />
             </div>
             <div class="bg-slate-50 border-2 border-slate-200 rounded-xl p-2.5">
               <span class="block text-[10px] font-extrabold uppercase text-slate-500">Dobra / Aba (mm)</span>
-              <input id="cfgDobra" type="number" placeholder="Ex: 50" class="w-full bg-transparent text-lg font-black text-slate-900 outline-none mt-0.5" />
+              <input id="cfgDobra" type="number" placeholder="Ex: 50" class="w-full !bg-transparent text-lg font-black text-slate-900 outline-none mt-0.5" />
             </div>
           </div>
           <input id="cfgObs" type="text" placeholder="Detalhes da peça (furos, cor da tinta, encaixes...)" class="mt-2.5 w-full border-2 border-slate-300 focus:border-blue-600 rounded-xl px-3.5 py-2.5 text-sm font-medium outline-none" />
@@ -327,7 +468,7 @@
             </div>
           </div>
 
-          <!-- ENDEREÇO DE ENTREGA (EXIBIDO APENAS QUANDO "ENTREGAR" ESTÁ SELECIONADO) -->
+          <!-- ENDEREÇO DE ENTREGA -->
           <div id="boxEnderecoEntrega" class="hidden bg-blue-50/70 border-2 border-blue-200 rounded-2xl p-3.5 space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="text-xs font-black uppercase text-blue-900">📍 Endereço para Entrega</span>
@@ -367,7 +508,7 @@
       </div>
     </section>
 
-    <!-- SUB-TELA B: MEUS PEDIDOS (HISTÓRICO DO CLIENTE + SOLICITAÇÃO DE ALTERAÇÃO) -->
+    <!-- SUB-TELA B: MEUS PEDIDOS -->
     <section id="secMeusPedidos" class="hidden space-y-4">
 
       <div id="bannerClienteDeslogado" class="bg-blue-950 text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3 shadow">
@@ -568,6 +709,29 @@
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-5 py-3 rounded-full text-sm font-bold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200 z-50 text-center max-w-[92vw]"></div>
 
   <script>
+    // =========================================================
+    // CONTROLE DO MODO ESCURO (DARK MODE)
+    // =========================================================
+    function atualizarBotaoTema() {
+      const ativo = document.documentElement.classList.contains("dark");
+      document.getElementById("iconeTema").textContent = ativo ? "☀️" : "🌙";
+      document.getElementById("textoTema").textContent = ativo ? "Claro" : "Escuro";
+    }
+    atualizarBotaoTema();
+
+    function alternarModoEscuro() {
+      const html = document.documentElement;
+      const ficarEscuro = !html.classList.contains("dark");
+      html.classList.toggle("dark", ficarEscuro);
+      localStorage.setItem("metalica_tema", ficarEscuro ? "dark" : "light");
+      atualizarBotaoTema();
+
+      if (estadoCanvas["canvasCli"] && !estadoCanvas["canvasCli"].desenhou) {
+        limparCroqui("canvasCli");
+      }
+      avisar(ficarEscuro ? "🌙 Modo escuro ativado" : "☀️ Modo claro ativado");
+    }
+
     // =========================================================
     // 1. CONFIGURAÇÃO FIREBASE
     // =========================================================
@@ -1290,7 +1454,6 @@
           criadoEmMs: Date.now()
         });
 
-        // Salva o último endereço no perfil local do cliente para facilitar próximos pedidos
         if (enderecoObj) {
           clienteLogado.endereco = enderecoObj;
           localStorage.setItem("metalica_cliente", JSON.stringify(clienteLogado));
@@ -1418,7 +1581,9 @@
                 <span class="text-xs text-slate-500 ml-1">Prazo: ${formatarData(p.prazo)} • ${esc(p.logistica)}</span>
                 <h3 class="text-base font-black text-slate-900 mt-1">${esc(p.cliente)}</h3>
                 ${p.logistica === "Entrega Metálica" && p.enderecoEntrega ? `
-                  <div class="text-xs font-semibold text-blue-800 mt-0.5">📍 ${esc(p.enderecoEntrega)}</div>` : ""}
+                  <div class="mt-1 inline-block bg-blue-50 border border-blue-200 text-blue-950 text-xs font-bold px-2.5 py-1 rounded-lg">
+                    📍 ${esc(p.enderecoEntrega)}
+                  </div>` : ""}
               </div>
               <span class="px-3 py-1 rounded-full text-xs font-black ${corBadge}">${statusTexto}</span>
             </div>
@@ -1623,7 +1788,7 @@
           ${it.croqui ? `<br><img src="${it.croqui}" style="max-height:200px; margin-top:6px;" />` : ""}
         </div>`).join("");
 
-      area.innerHTML = `<div style="border:2px solid #000; padding:18px; font-family:Arial,sans-serif;">
+      area.innerHTML = `<div style="border:2px solid #000; padding:18px; font-family:Arial,sans-serif; background:#fff; color:#000;">
         <h2>METÁLICA TURMALINA-MG • ${esc(p.numeroOS)}</h2>
         <p><strong>Cliente:</strong> ${esc(p.cliente)} (@${esc(p.clienteId || "-")}${fonePrint}) | <strong>Prazo:</strong> ${formatarData(p.prazo)} | <strong>Logística:</strong> ${esc(p.logistica)}</p>
         ${p.logistica === "Entrega Metálica" && p.enderecoEntrega ? `<p><strong>Endereço de Entrega:</strong> ${esc(p.enderecoEntrega)}</p>` : ""}
@@ -1665,13 +1830,15 @@
       if (!item) return;
       item.desenhou = false;
       const { canvas, ctx } = item;
-      ctx.fillStyle = "#f8fafc";
+      const isDark = document.documentElement.classList.contains("dark");
+
+      ctx.fillStyle = isDark ? "#1e293b" : "#f8fafc";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.strokeStyle = "#e2e8f0";
+      ctx.strokeStyle = isDark ? "#334155" : "#e2e8f0";
       ctx.lineWidth = 1;
       for (let x = 20; x < canvas.width; x += 20) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke(); }
       for (let y = 20; y < canvas.height; y += 20) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke(); }
-      ctx.strokeStyle = "#0f172a";
+      ctx.strokeStyle = isDark ? "#38bdf8" : "#0f172a";
       ctx.lineWidth = 3;
       ctx.lineCap = "round";
     }
