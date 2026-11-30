@@ -1884,6 +1884,31 @@
     function formatarData(iso) { if (!iso || !iso.includes("-")) return iso || "-"; const [a, m, d] = iso.split("-"); return `${d}/${m}/${a}`; }
     function esc(str) { return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
     function avisar(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.remove("opacity-0"); setTimeout(() => t.classList.add("opacity-0"), 3200); }
+    // =========================================================
+    // FORÇA ATUALIZAÇÃO AO VOLTAR PARA A ABA NO CELULAR
+    // =========================================================
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        // Re-renderiza imediatamente com os dados mais recentes em memória
+        if (adminLogado) {
+          renderizarPainelResponsavel();
+        } else {
+          renderizarPedidosDoCliente();
+        }
+
+        // Garante consulta fresca no servidor caso o socket tenha dormido
+        db.collection(COLECAO_PEDIDOS).get({ source: "server" }).then((snapshot) => {
+          todosPedidos = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+          todosPedidos.sort((a, b) => (b.criadoEmMs || 0) - (a.criadoEmMs || 0));
+          detectarMudancasParaNotificar(todosPedidos);
+          if (adminLogado) {
+            renderizarPainelResponsavel();
+          } else {
+            renderizarPedidosDoCliente();
+          }
+        }).catch(() => {});
+      }
+    });
   </script>
 </body>
 </html>
