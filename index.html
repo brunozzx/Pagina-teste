@@ -37,12 +37,25 @@
     /* ========================================================= */
     /* ESTILOS DO MODO ESCURO (DARK MODE)                        */
     /* ========================================================= */
+    html.dark .bg-slate-900 {
+      background-color: #1e293b !important;
+      border: 1px solid #475569 !important;
+      color: #f8fafc !important;
+    }
+    html.dark .bg-slate-900:hover {
+      background-color: #334155 !important;
+    }
     html.dark body {
       background-color: #020617;
       color: #f1f5f9;
     }
     html.dark .bg-white {
       background-color: #0f172a !important;
+      color: #f1f5f9;
+    }
+    html.dark .bg-blue-950 {
+      background-color: #0f172a !important;
+      border: 1px solid #334155 !important;
       color: #f1f5f9;
     }
     html.dark .bg-slate-50 {
@@ -174,35 +187,34 @@
   <!-- CABEÇALHO GERAL                                           -->
   <!-- ========================================================= -->
   <header class="bg-slate-950 text-white sticky top-0 z-30 shadow-md border-b border-slate-800">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 shrink-0">
         <div class="bg-amber-500 text-slate-950 font-black px-2.5 py-1 rounded-lg text-base tracking-tight">METÁLICA</div>
         <div>
-          <h1 class="font-extrabold text-sm sm:text-base leading-tight">Metalurgia & Serralheria</h1>
-          <p class="text-[11px] text-slate-400">Turmalina-MG • Corte, Dobra, Solda e Estruturas</p>
+          <h1 class="font-extrabold text-sm sm:text-base leading-tight whitespace-nowrap">Metalurgia & Serralheria</h1>
+          <p class="text-[11px] text-slate-400 whitespace-nowrap">Turmalina-MG • Corte, Dobra, Solda e Estruturas</p>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <!-- BOTÃO MODO ESCURO / CLARO -->
+      <div class="flex flex-wrap lg:flex-nowrap items-center gap-1.5 sm:gap-2">
+        <!-- BOTÃO MODO ESCURO / CLARO (APENAS ÍCONE) -->
         <button id="btnTemaEscuro" onclick="alternarModoEscuro()" title="Alternar Modo Escuro / Claro"
-          class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-2.5 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1 transition">
+          class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white w-8 h-8 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 transition">
           <span id="iconeTema">🌙</span>
-          <span id="textoTema" class="hidden md:inline">Escuro</span>
         </button>
 
         <!-- BOTÃO VERSÃO ANDROID -->
         <a href="https://drive.google.com/drive/folders/1ZkU3FCWLr0lPi2GKuMPDkxiWID9wgtjq?usp=sharing"
            target="_blank" rel="noopener noreferrer"
-           class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1 transition shadow-sm">
+           class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1 whitespace-nowrap shrink-0 transition shadow-sm">
           <span>📱</span>
           <span>App Android</span>
         </a>
 
         <!-- SININHO DE NOTIFICAÇÕES PRÓPRIAS DO SITE -->
-        <div id="wrapperNotificacoes" class="relative">
+        <div id="wrapperNotificacoes" class="relative shrink-0">
           <button id="btnSinoNotif" onclick="alternarPainelNotificacoes()"
-            class="relative bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1.5 transition">
+            class="relative bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap transition">
             <span>🔔</span>
             <span class="hidden sm:inline">Avisos</span>
             <span id="badgeNotifNaoLidas" class="hidden bg-red-600 text-white text-[10px] font-black px-1.5 py-0.5 rounded-full animate-bounce">0</span>
@@ -231,32 +243,32 @@
         </div>
 
         <!-- STATUS NUVEM -->
-        <div id="badgeNuvem" class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 px-2.5 py-1.5 rounded-full text-xs font-semibold text-amber-300">
+        <div id="badgeNuvem" class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 px-2.5 py-1.5 rounded-full text-xs font-semibold text-amber-300 whitespace-nowrap shrink-0">
           <span id="dotNuvem" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
           <span id="txtNuvem">Conectando...</span>
         </div>
 
         <!-- BOTÃO LOGIN CLIENTE (QUANDO DESLOGADO) -->
         <button id="btnLoginClienteTop" onclick="abrirModalCliente('entrar')"
-          class="bg-blue-700 hover:bg-blue-600 text-white text-xs font-extrabold px-3 py-1.5 rounded-full transition">
-          👤 Entrar / Criar Conta
+          class="bg-blue-700 hover:bg-blue-600 text-white text-xs font-extrabold px-3 py-1.5 rounded-full whitespace-nowrap shrink-0 transition">
+          👤 Entrar <span class="hidden xl:inline">/ Criar Conta</span>
         </button>
 
         <!-- PERFIL DO CLIENTE LOGADO -->
-        <div id="boxClienteLogadoTop" class="hidden flex items-center gap-1.5 bg-blue-950 border border-blue-700 px-3 py-1 rounded-full text-xs">
+        <div id="boxClienteLogadoTop" class="hidden flex items-center gap-1.5 bg-blue-950 border border-blue-700 px-3 py-1 rounded-full text-xs whitespace-nowrap shrink-0">
           <span class="font-bold text-blue-200">@<span id="usuarioClienteTop"></span></span>
           <button onclick="sairCliente()" class="text-red-300 hover:text-white font-black ml-1">Sair</button>
         </div>
 
         <!-- BOTÃO LOGIN EQUIPE -->
         <button id="btnToggleLogin" onclick="abrirModalLoginEquipe()"
-          class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 text-xs font-extrabold px-3 py-1.5 rounded-full transition">
+          class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 text-xs font-extrabold px-3 py-1.5 rounded-full whitespace-nowrap shrink-0 transition">
           🔒 Equipe
         </button>
 
         <!-- SAIR EQUIPE -->
         <button id="btnSairEquipe" onclick="sairDaContaEquipe()"
-          class="hidden bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold px-3 py-1.5 rounded-full transition">
+          class="hidden bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold px-3 py-1.5 rounded-full whitespace-nowrap shrink-0 transition">
           Sair (admin)
         </button>
       </div>
@@ -541,7 +553,7 @@
         <div class="flex gap-2">
           <input id="inpBuscaPedido" type="text" placeholder="Ex: PED-4520 ou joaosilva"
             class="flex-1 border-2 border-slate-300 focus:border-blue-600 rounded-xl px-3.5 py-2 text-sm font-bold outline-none" />
-          <button onclick="renderizarPedidosDoCliente()" class="bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs px-4 py-2 rounded-xl">
+          <button onclick="renderizarPedidosDoCliente()" class="bg-blue-700 hover:bg-blue-600 text-white font-extrabold text-xs px-5 py-2 rounded-xl shadow-sm transition">
             Buscar
           </button>
         </div>
@@ -715,7 +727,6 @@
     function atualizarBotaoTema() {
       const ativo = document.documentElement.classList.contains("dark");
       document.getElementById("iconeTema").textContent = ativo ? "☀️" : "🌙";
-      document.getElementById("textoTema").textContent = ativo ? "Claro" : "Escuro";
     }
     atualizarBotaoTema();
 
