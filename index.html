@@ -22,12 +22,28 @@
     body { font-family: 'Inter', sans-serif; transition: background-color 0.2s ease, color 0.2s ease; }
     .opt-btn { transition: all 0.12s ease; user-select: none; }
     .opt-btn:active { transform: scale(0.97); }
-    .opt-active {
-      background-color: #1e3a8a !important;
+
+    /* Estado ativo dos botões de configuração (Material, Espessura, Pintura, Entrega) */
+    .opt-active,
+    html.dark .opt-active {
+      background-color: #1d4ed8 !important;
       color: #ffffff !important;
-      border-color: #2563eb !important;
-      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.35);
+      border-color: #60a5fa !important;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45) !important;
     }
+
+    /* Estado ativo dos cards de serviço (Passo 1) - Modo Claro e Modo Escuro */
+    .card-servico-ativo {
+      border-color: #1d4ed8 !important;
+      background-color: #dbeafe !important;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.2) !important;
+    }
+    html.dark .card-servico-ativo {
+      border-color: #60a5fa !important;
+      background-color: rgba(30, 64, 175, 0.5) !important;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35) !important;
+    }
+
     @keyframes pulse-border {
       0%, 100% { border-color: #dc2626; box-shadow: 0 0 0 3px rgba(220,38,38,0.25); }
       50% { border-color: #fca5a5; box-shadow: 0 0 0 0 rgba(220,38,38,0); }
@@ -37,25 +53,12 @@
     /* ========================================================= */
     /* ESTILOS DO MODO ESCURO (DARK MODE)                        */
     /* ========================================================= */
-    html.dark .bg-slate-900 {
-      background-color: #1e293b !important;
-      border: 1px solid #475569 !important;
-      color: #f8fafc !important;
-    }
-    html.dark .bg-slate-900:hover {
-      background-color: #334155 !important;
-    }
     html.dark body {
       background-color: #020617;
       color: #f1f5f9;
     }
     html.dark .bg-white {
       background-color: #0f172a !important;
-      color: #f1f5f9;
-    }
-    html.dark .bg-blue-950 {
-      background-color: #0f172a !important;
-      border: 1px solid #334155 !important;
       color: #f1f5f9;
     }
     html.dark .bg-slate-50 {
@@ -65,6 +68,16 @@
     html.dark .bg-slate-100 {
       background-color: #1e293b !important;
       color: #cbd5e1;
+    }
+    html.dark .bg-slate-900 {
+      background-color: #1e293b !important;
+      border-color: #475569 !important;
+      color: #f8fafc !important;
+    }
+    html.dark .bg-blue-950 {
+      background-color: #0f172a !important;
+      border: 1px solid #334155 !important;
+      color: #f1f5f9;
     }
     html.dark .border-slate-100,
     html.dark .border-slate-200,
@@ -87,7 +100,7 @@
       color: #94a3b8 !important;
     }
 
-    /* Tons de azul legíveis no modo escuro (inclui caixa de endereço) */
+    /* Tons de azul legíveis no modo escuro */
     html.dark .text-blue-950,
     html.dark .text-blue-900,
     html.dark .text-blue-800,
@@ -113,7 +126,7 @@
       color: #6ee7b7 !important;
     }
 
-    /* Selos / Badges de fundo claro mantêm texto escuro de alto contraste */
+    /* Selos / Badges de fundo claro com alto contraste */
     html.dark .bg-emerald-100 {
       background-color: #065f46 !important;
       border-color: #10b981 !important;
@@ -171,7 +184,6 @@
     }
     html.dark .card-servico:hover {
       border-color: #3b82f6 !important;
-      background-color: #1e293b !important;
     }
 
     @media print {
@@ -197,7 +209,7 @@
       </div>
 
       <div class="flex flex-wrap lg:flex-nowrap items-center gap-1.5 sm:gap-2">
-        <!-- BOTÃO MODO ESCURO / CLARO (APENAS ÍCONE) -->
+        <!-- BOTÃO MODO ESCURO / CLARO -->
         <button id="btnTemaEscuro" onclick="alternarModoEscuro()" title="Alternar Modo Escuro / Claro"
           class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white w-8 h-8 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 transition">
           <span id="iconeTema">🌙</span>
@@ -401,7 +413,7 @@
         <div>
           <label class="block text-xs font-extrabold uppercase text-slate-600 mb-2">Acabamento / Pintura</label>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <button type="button" onclick="selConfig('pintura', 'Sem Pintura (Natural)', this)" class="opt-btn cfg-pintura opt-active border-2 border-slate-300 rounded-xl py-2 px-2 text-xs font-extrabold text-center">Sem Pintura</button>
+            <button type="button" onclick="selConfig('pintura', 'Sem Pintura (Natural)', this)" class="opt-btn cfg-pintura opt-active border-2 border-slate-300 bg-slate-50 rounded-xl py-2 px-2 text-xs font-extrabold text-center">Sem Pintura</button>
             <button type="button" onclick="selConfig('pintura', 'Fundo Zarcão / Primer', this)" class="opt-btn cfg-pintura border-2 border-slate-300 bg-slate-50 rounded-xl py-2 px-2 text-xs font-extrabold text-center">Fundo Zarcão</button>
             <button type="button" onclick="selConfig('pintura', 'Esmalte Sintético', this)" class="opt-btn cfg-pintura border-2 border-slate-300 bg-slate-50 rounded-xl py-2 px-2 text-xs font-extrabold text-center">Esmalte Sintético</button>
             <button type="button" onclick="selConfig('pintura', 'Pintura Eletrostática', this)" class="opt-btn cfg-pintura border-2 border-slate-300 bg-slate-50 rounded-xl py-2 px-2 text-xs font-extrabold text-center">Eletrostática</button>
@@ -474,7 +486,7 @@
             <div>
               <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Entrega ou Retirada</label>
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="selLogisticaCli('Cliente Retira', this)" class="opt-btn cli-log opt-active border-2 border-slate-300 rounded-xl py-2 text-xs font-extrabold">Vou Retirar</button>
+                <button type="button" onclick="selLogisticaCli('Cliente Retira', this)" class="opt-btn cli-log opt-active border-2 border-slate-300 bg-slate-50 rounded-xl py-2 text-xs font-extrabold">Vou Retirar</button>
                 <button type="button" onclick="selLogisticaCli('Entrega Metálica', this)" class="opt-btn cli-log border-2 border-slate-300 bg-slate-50 rounded-xl py-2 text-xs font-extrabold">Entregar</button>
               </div>
             </div>
@@ -1261,7 +1273,7 @@
     db.collection(COLECAO_PEDIDOS).onSnapshot((snapshot) => {
       document.getElementById("dotNuvem").className = "w-2 h-2 rounded-full bg-emerald-400";
       document.getElementById("txtNuvem").textContent = "Online";
-      document.getElementById("badgeNuvem").className = "flex items-center gap-1.5 bg-emerald-950/90 border border-emerald-700 px-2.5 py-1.5 rounded-full text-xs font-bold text-emerald-300";
+      document.getElementById("badgeNuvem").className = "flex items-center gap-1.5 bg-emerald-950/90 border border-emerald-700 px-2.5 py-1.5 rounded-full text-xs font-bold text-emerald-300 whitespace-nowrap shrink-0";
       document.getElementById("alertaFirestore").classList.add("hidden");
 
       todosPedidos = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -1292,8 +1304,8 @@
     function selecionarServicoVitrine(nome, procs, btn) {
       itemAtual.servico = nome;
       itemAtual.processos = [...procs];
-      document.querySelectorAll(".card-servico").forEach(b => b.classList.remove("border-blue-700", "bg-blue-50/40"));
-      btn.classList.add("border-blue-700", "bg-blue-50/40");
+      document.querySelectorAll(".card-servico").forEach(b => b.classList.remove("card-servico-ativo"));
+      btn.classList.add("card-servico-ativo");
       document.getElementById("tituloServicoSel").textContent = nome;
       document.getElementById("boxConfigurador").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
