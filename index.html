@@ -714,7 +714,7 @@
         </div>
         <div>
           <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Senha</label>
-          <input id="loginSenha" type="password" placeholder="admin"
+          <input id="loginSenha" type="password" value="admin" placeholder="admin"
             class="w-full border-2 border-slate-300 focus:border-blue-600 rounded-xl px-3.5 py-2.5 text-sm font-semibold outline-none" />
         </div>
       </div>
@@ -1282,6 +1282,8 @@
 
     function abrirModalLoginEquipe() {
       document.getElementById("erroLoginBox").classList.add("hidden");
+      document.getElementById("loginUsuario").value = "admin";
+      document.getElementById("loginSenha").value = "admin";
       document.getElementById("modalLoginEquipe").classList.remove("hidden");
       setTimeout(() => document.getElementById("loginSenha").focus(), 50);
     }
@@ -1299,7 +1301,8 @@
       if (usuario === "admin" && senha === "admin") {
         adminLogado = true;
         sessionStorage.setItem("metalica_admin", "1");
-        document.getElementById("loginSenha").value = "";
+        document.getElementById("loginUsuario").value = "admin";
+        document.getElementById("loginSenha").value = "admin";
         fecharModalLoginEquipe();
         atualizarEstadoLoginEquipe();
         if ("Notification" in window && Notification.permission === "default") {
